@@ -11,7 +11,7 @@
 | 외부 라이브러리 | DOTween (마커·힌트 연출) |
 | 역할 | Unity 클라이언트 개발, 1인 개발 |
 | 플레이 영상 | https://youtube.com/shorts/wewD21MPVO4?si=kXesLt2X7jq_xHJ6 |
-| 플레이 주소 | https://gamemoca.com/Appraiser |
+| 플레이 주소 | https://gamemoca.com/Appraiser_Mods/ |
 
 ## 스크립트 허브
 
