@@ -11,20 +11,46 @@
 | 역할 | Unity 클라이언트 개발 |
 | 외부 라이브러리 | DOTween (마커·힌트 연출) |
 
-## 폴더 구성
+## 스크립트 허브
 
-```
-Scripts/
-├─ GameLogic/     터치 판정과 정답·오답 처리
-├─ Image/         이미지 로드, 프리로드, 자동 차이점 탐지 알고리즘
-├─ AssetBundle/   스테이지별 에셋번들 CDN 다운로드와 IndexedDB 캐시 (C# + .jslib)
-├─ Data/          문제·진행 데이터와 로더
-├─ Core/          타이머, 시작 시 메모리 설정, 시작 성능 측정
-├─ UI/            Safe Area, 화면 비율 대응 Canvas 스케일
-└─ Editor/        차이점 자동 생성, 일괄 비교, 번들 빌드, WebGL 텍스처 최적화
-```
+파일 이름을 누르면 해당 스크립트로 이동합니다.
 
-## 터치 판정 (`DifferenceDetector`)
+### GameLogic — 터치 판정과 정답·오답 처리
+- [`DifferenceDetector.cs`](Scripts/GameLogic/DifferenceDetector.cs)
+
+### Image — 이미지 로드·프리로드·차이점 탐지
+- [`ImageComparer.cs`](Scripts/Image/ImageComparer.cs)
+- [`ImageManager.cs`](Scripts/Image/ImageManager.cs)
+- [`ImagePreloader.cs`](Scripts/Image/ImagePreloader.cs)
+
+### AssetBundle — 스테이지별 CDN 다운로드와 IndexedDB 캐시
+- [`StageAssetBundleManager.cs`](Scripts/AssetBundle/StageAssetBundleManager.cs)
+- [`AssetBundleCDNLoader.cs`](Scripts/AssetBundle/AssetBundleCDNLoader.cs)
+- [`AssetBundleConfig.cs`](Scripts/AssetBundle/AssetBundleConfig.cs)
+- [`AssetBundleLoader.jslib`](Scripts/AssetBundle/AssetBundleLoader.jslib)
+
+### Data — 문제·진행 데이터와 로더
+- [`QuestionData.cs`](Scripts/Data/QuestionData.cs)
+- [`QuestionDataLoader.cs`](Scripts/Data/QuestionDataLoader.cs)
+- [`ProgressData.cs`](Scripts/Data/ProgressData.cs)
+
+### Core — 타이머·시작 메모리·성능 측정
+- [`TimerManager.cs`](Scripts/Core/TimerManager.cs)
+- [`MemoryPreoptimizer.cs`](Scripts/Core/MemoryPreoptimizer.cs)
+- [`StartupProfiler.cs`](Scripts/Core/StartupProfiler.cs)
+
+### UI — Safe Area·화면 비율 대응
+- [`SafeArea.cs`](Scripts/UI/SafeArea.cs)
+- [`SafeAreaInsets.jslib`](Scripts/UI/SafeAreaInsets.jslib)
+- [`AdaptiveCanvasScaler.cs`](Scripts/UI/AdaptiveCanvasScaler.cs)
+
+### Editor — 차이점 자동 생성·번들 빌드·WebGL 최적화
+- [`AutoDifferenceFinder.cs`](Scripts/Editor/AutoDifferenceFinder.cs)
+- [`BatchImageComparer.cs`](Scripts/Editor/BatchImageComparer.cs)
+- [`StageImageBundleBuilder.cs`](Scripts/Editor/StageImageBundleBuilder.cs)
+- [`WebGLSpriteOptimizer.cs`](Scripts/Editor/WebGLSpriteOptimizer.cs)
+
+## 터치 판정 ([`DifferenceDetector`](Scripts/GameLogic/DifferenceDetector.cs))
 
 ```
 터치 스크린 좌표
@@ -43,7 +69,7 @@ Scripts/
 - **중복 판정 방지**: 찾은 차이점을 플래그 배열로 관리하고, 이미 찾은 영역을 다시 누르면 오답 처리 없이 무시합니다.
 - **표시 좌표 역변환**: 정답 위치를 정규화 좌표 → 로컬 → 스크린 순서로 되돌려 원본·차이 이미지 양쪽에 같은 위치의 마커를 표시합니다.
 
-## 차이점 자동 탐지 (`ImageComparer`)
+## 차이점 자동 탐지 ([`ImageComparer`](Scripts/Image/ImageComparer.cs))
 
 문제를 만들 때 차이점 좌표를 손으로 찍지 않도록, 원본·차이 이미지 쌍에서 좌표를 자동으로 뽑는 알고리즘입니다.
 
@@ -52,7 +78,7 @@ Scripts/
 3. 연결된 차이 블록을 그룹으로 묶고, 최소 블록 수 미만인 그룹은 버립니다.
 4. 그룹 중심을 정규화 좌표로 바꿔 문제 JSON에 저장합니다.
 
-에디터 툴 `AutoDifferenceFinder`(한 쌍 미리보기·수동 보정), `BatchImageComparer`(폴더 일괄 처리)가 이 알고리즘을 사용합니다.
+에디터 툴 [`AutoDifferenceFinder`](Scripts/Editor/AutoDifferenceFinder.cs)(한 쌍 미리보기·수동 보정), [`BatchImageComparer`](Scripts/Editor/BatchImageComparer.cs)(폴더 일괄 처리)가 이 알고리즘을 사용합니다.
 
 ## 에셋번들 CDN 로딩
 
@@ -71,6 +97,8 @@ AssetBundleCDNLoader (요청 ID로 콜백 구분)
 AssetBundle.LoadFromMemory(Async) / LoadFromFileAsync → 스프라이트·문제 JSON 로드
 ```
 
+핵심 파일: [`StageAssetBundleManager.cs`](Scripts/AssetBundle/StageAssetBundleManager.cs), [`AssetBundleCDNLoader.cs`](Scripts/AssetBundle/AssetBundleCDNLoader.cs), [`AssetBundleLoader.jslib`](Scripts/AssetBundle/AssetBundleLoader.jslib)
+
 - **브라우저 영구 캐시**: WebGL에서는 받은 번들을 IndexedDB에 저장해, 다시 실행할 때 네트워크 없이 불러옵니다.
 - **정확한 크기 할당**: IndexedDB에서 읽은 바이트 수만큼만 `_malloc`하고, C#에서 복사 후 `BundleFree`로 해제합니다.
 - **버전 기반 캐시 무효화**: 앱 버전이 바뀌면 메모리 번들과 IndexedDB 캐시를 모두 비웁니다.
@@ -82,13 +110,13 @@ AssetBundle.LoadFromMemory(Async) / LoadFromFileAsync → 스프라이트·문�
 
 | 파일 | 역할 |
 |---|---|
-| `MemoryPreoptimizer` | 씬 로드 전에 텍스처 스트리밍 예산(128MB)과 오디오 샘플레이트(22,050Hz)를 WebGL 기준으로 설정 |
-| `StartupProfiler` | 시작 단계별 경과 시간을 기록해 초기 로딩 병목을 측정 |
-| `ImagePreloader` | 스테이지 시작 시 문제 이미지를 미리 로드해 문제 전환 시 대기를 없앰 |
-| `TimerManager` | 제한 시간 UI를 매 프레임이 아니라 0.1초 간격으로 갱신 |
-| `SafeArea` + `SafeAreaInsets.jslib` | Apps in Toss가 전달하는 노치·홈 인디케이터 영역을 받아 UI에 반영 |
-| `AdaptiveCanvasScaler` | 화면 비율(일반 세로·좁은 세로·태블릿 세로)에 따라 Canvas 맞춤 기준을 자동 조정 |
-| `WebGLSpriteOptimizer` | 스프라이트를 ASTC 8×8, 최대 512px(배경 1024px)로 일괄 설정 |
+| [`MemoryPreoptimizer`](Scripts/Core/MemoryPreoptimizer.cs) | 씬 로드 전에 텍스처 스트리밍 예산(128MB)과 오디오 샘플레이트(22,050Hz)를 WebGL 기준으로 설정 |
+| [`StartupProfiler`](Scripts/Core/StartupProfiler.cs) | 시작 단계별 경과 시간을 기록해 초기 로딩 병목을 측정 |
+| [`ImagePreloader`](Scripts/Image/ImagePreloader.cs) | 스테이지 시작 시 문제 이미지를 미리 로드해 문제 전환 시 대기를 없앰 |
+| [`TimerManager`](Scripts/Core/TimerManager.cs) | 제한 시간 UI를 매 프레임이 아니라 0.1초 간격으로 갱신 |
+| [`SafeArea`](Scripts/UI/SafeArea.cs) + [`SafeAreaInsets.jslib`](Scripts/UI/SafeAreaInsets.jslib) | Apps in Toss가 전달하는 노치·홈 인디케이터 영역을 받아 UI에 반영 |
+| [`AdaptiveCanvasScaler`](Scripts/UI/AdaptiveCanvasScaler.cs) | 화면 비율(일반 세로·좁은 세로·태블릿 세로)에 따라 Canvas 맞춤 기준을 자동 조정 |
+| [`WebGLSpriteOptimizer`](Scripts/Editor/WebGLSpriteOptimizer.cs) | 스프라이트를 ASTC 8×8, 최대 512px(배경 1024px)로 일괄 설정 |
 
 ## 알려진 한계와 개선 계획
 
