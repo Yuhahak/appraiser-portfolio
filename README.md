@@ -13,42 +13,17 @@
 
 ## 스크립트 허브
 
-파일 이름을 누르면 해당 스크립트로 이동합니다.
+폴더를 누르면 해당 영역의 스크립트 목록으로 이동합니다. 아래에서 다루는 핵심 파일은 설명 문단에 따로 연결해 두었습니다.
 
-### GameLogic — 터치 판정과 정답·오답 처리
-- [`DifferenceDetector.cs`](Scripts/GameLogic/DifferenceDetector.cs)
-
-### Image — 이미지 로드·프리로드·차이점 탐지
-- [`ImageComparer.cs`](Scripts/Image/ImageComparer.cs)
-- [`ImageManager.cs`](Scripts/Image/ImageManager.cs)
-- [`ImagePreloader.cs`](Scripts/Image/ImagePreloader.cs)
-
-### AssetBundle — 스테이지별 CDN 다운로드와 IndexedDB 캐시
-- [`StageAssetBundleManager.cs`](Scripts/AssetBundle/StageAssetBundleManager.cs)
-- [`AssetBundleCDNLoader.cs`](Scripts/AssetBundle/AssetBundleCDNLoader.cs)
-- [`AssetBundleConfig.cs`](Scripts/AssetBundle/AssetBundleConfig.cs)
-- [`AssetBundleLoader.jslib`](Scripts/AssetBundle/AssetBundleLoader.jslib)
-
-### Data — 문제·진행 데이터와 로더
-- [`QuestionData.cs`](Scripts/Data/QuestionData.cs)
-- [`QuestionDataLoader.cs`](Scripts/Data/QuestionDataLoader.cs)
-- [`ProgressData.cs`](Scripts/Data/ProgressData.cs)
-
-### Core — 타이머·시작 메모리·성능 측정
-- [`TimerManager.cs`](Scripts/Core/TimerManager.cs)
-- [`MemoryPreoptimizer.cs`](Scripts/Core/MemoryPreoptimizer.cs)
-- [`StartupProfiler.cs`](Scripts/Core/StartupProfiler.cs)
-
-### UI — Safe Area·화면 비율 대응
-- [`SafeArea.cs`](Scripts/UI/SafeArea.cs)
-- [`SafeAreaInsets.jslib`](Scripts/UI/SafeAreaInsets.jslib)
-- [`AdaptiveCanvasScaler.cs`](Scripts/UI/AdaptiveCanvasScaler.cs)
-
-### Editor — 차이점 자동 생성·번들 빌드·WebGL 최적화
-- [`AutoDifferenceFinder.cs`](Scripts/Editor/AutoDifferenceFinder.cs)
-- [`BatchImageComparer.cs`](Scripts/Editor/BatchImageComparer.cs)
-- [`StageImageBundleBuilder.cs`](Scripts/Editor/StageImageBundleBuilder.cs)
-- [`WebGLSpriteOptimizer.cs`](Scripts/Editor/WebGLSpriteOptimizer.cs)
+| 폴더 | 내용 |
+|---|---|
+| [`Scripts/GameLogic/`](Scripts/GameLogic/) | 터치 판정과 정답·오답 처리 |
+| [`Scripts/Image/`](Scripts/Image/) | 이미지 로드, 프리로드, 차이점 자동 탐지 |
+| [`Scripts/AssetBundle/`](Scripts/AssetBundle/) | 스테이지별 에셋번들 CDN 다운로드와 IndexedDB 캐시 |
+| [`Scripts/Data/`](Scripts/Data/) | 문제·진행 데이터와 로더 |
+| [`Scripts/Core/`](Scripts/Core/) | 타이머, 시작 시 메모리 설정, 시작 성능 측정 |
+| [`Scripts/UI/`](Scripts/UI/) | Safe Area, 화면 비율 대응 Canvas 스케일 |
+| [`Scripts/Editor/`](Scripts/Editor/) | 차이점 자동 생성, 일괄 비교, 번들 빌드, WebGL 텍스처 최적화 |
 
 ## 터치 판정 ([`DifferenceDetector`](Scripts/GameLogic/DifferenceDetector.cs))
 
